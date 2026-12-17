@@ -19,30 +19,77 @@ dist/
 *.egg-info/
 .eggs/
 
-# Testing & Coverage
+# Testing, coverage & tool caches
 .pytest_cache/
 .coverage
+.coverage.*
 htmlcov/
 .tox/
 .nox/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
 
 # ==========================================
 # Environment Variables & Secrets
 # ==========================================
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
+.streamlit/secrets.toml
 *.pem
 *.key
 
 # ==========================================
-# AI Agent Skills & Tooling (Archify, etc.)
+# Runtime Data (generated while the app runs)
+# ==========================================
+# Staged booking drafts journal (contains patient names / phone numbers)
+data/staged_drafts.json
+data/staged_drafts.json.corrupt-*
+data/.tmp_*
+# Workbook backups created before bulk calendar edits / uploads
+data/backups/
+
+# ==========================================
+# Local Documents, Presentations & Media (not part of the codebase)
+# ==========================================
+# Office documents & presentations (the calendar .xlsx in data/ and WK-4 Test Cases.xlsx stay tracked)
+*.docx
+*.doc
+*.pptx
+*.ppt
+*.pdf
+Scheduling_Agent_Test_Cases.xlsx
+SCHEDULING_AGENT_*
+scheduling_agent*
+*scheduling_agent*.md
+*scheduling_agent*.html
+*scheduling_agent*.json
+
+# Personal notes & demo scripts
+agent.md
+Sathi Sneha care script.txt
+
+# Demo recordings / large media
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
+
+# Microsoft Office temporary / lock files
+~$*
+.~lock.*#
+
+# ==========================================
+# AI Agent Skills, Tooling & Diagrams (Archify, etc.)
 # ==========================================
 .agents/
 .agent/
 _agents/
 _agent/
 skills/
+.claude/
 node_modules/
 package-lock.json
 npm-debug.log*
@@ -50,9 +97,6 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-# ==========================================
-# Architecture Diagrams & Visual Check Files
-# ==========================================
 docs/
 *.architecture.json
 *.workflow.json
@@ -60,12 +104,6 @@ docs/
 *.dataflow.json
 *.lifecycle.json
 *.visual-check.*
-scheduling_agent*
-*scheduling_agent*.md
-*scheduling_agent*.html
-*scheduling_agent*.json
-scheduling_agent_diagram.html
-scheduling_agent_sequence.json
 
 # ==========================================
 # Operating System & IDE Artifacts
@@ -97,13 +135,3 @@ $RECYCLE.BIN/
 scratch/
 tmp/
 *.zip
-
-# Microsoft Office temporary / lock files & local presentation/brief docs
-~$*
-.~lock.*#
-Saathi_Sneha_Care_Final_Meeting_and_Code_Review_Brief.docx
-Saathi_Sneha_Care_Internship_Presentation.pptx
-
-# Runtime staged booking drafts
-data/staged_drafts.json
-agent.md

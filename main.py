@@ -1,5 +1,5 @@
 """
-Interactive test script for Saathi Sneha Care Scheduling Sub-Agent (Week 2).
+Interactive CLI tester for the Saathi Sneha Care Scheduling Sub-Agent.
 Uses strictly the 4 core calendar tools:
 1. read_availability
 2. check_conflict
@@ -7,28 +7,27 @@ Uses strictly the 4 core calendar tools:
 4. write_booking
 """
 
-import os
-import sys
+import getpass
 import json
 from calendar_engine import (
     read_availability,
     check_conflict,
     propose_slot,
     write_booking,
-    verify_coordinator_approval,
+    verify_coordinator_credentials,
     load_sheet
 )
 from langchain_agent import ask_agent
 
 def print_banner():
     print("=" * 65)
-    print(" SAATHI SNEHA CARE - SCHEDULING AGENT TESTER (WEEK 2)")
+    print(" SAATHI SNEHA CARE - SCHEDULING AGENT TESTER")
     print("=" * 65)
     print("Options:")
     print(" 1. Tool 1: Find Available Staff on a Date (read_availability)")
     print(" 2. Tool 2: Check Time Slot Conflict (check_conflict)")
     print(" 3. Tool 3: Propose 2-3 Slots & Candidates (propose_slot)")
-    print(" 4. Tool 4: Stage Booking with HITL Approval (write_booking)")
+    print(" 4. Tool 4: Write Booking with Coordinator Approval (write_booking)")
     print(" 5. View Master Schedule Sheets (Staff Availability & Bookings)")
     print(" 6. Ask Conversational Agent (Natural Language / Social Media)")
     print(" 7. Run Preset Test Scenarios")
@@ -84,13 +83,9 @@ def ask_tool_3_propose_slot():
 def ask_tool_4_write_booking():
     print("\n--- Tool 4: write_booking (HITL Validation Gate) ---")
     approved_by = input("Enter Authorized Coordinator ID (e.g., Coordinator_Prashna): ").strip()
-    coord_pw = input("Enter Coordinator Password: ").strip()
-    expected_pw = (os.getenv("COORDINATOR_PASSWORD") or os.getenv("COORDINATOR_PIN") or "").strip()
-    if not approved_by or not expected_pw or coord_pw != expected_pw:
-        print("Write halted: valid Coordinator ID and COORDINATOR_PASSWORD are required.")
-        return
+    coord_pw = getpass.getpass("Enter Coordinator Password: ")
     try:
-        approved_by = verify_coordinator_approval(approved_by)
+        approved_by = verify_coordinator_credentials(approved_by, coord_pw)
     except ValueError as e:
         print(f"Write halted: {e}")
         return
@@ -140,7 +135,7 @@ def ask_nl_agent():
     print(ask_agent(q))
 
 def run_preset_tests():
-    print("\n--- Running Week 2 Preset Tests ---")
+    print("\n--- Running Preset Test Scenarios ---")
     samples = [
         "Is Nurse Sunita Rao free on 2026-09-24?",
         "Is Nurse Sunita Rao free on 2026-09-21 between 10:30 AM and 11:30 AM?",
@@ -174,7 +169,7 @@ def main():
         elif choice == "7":
             run_preset_tests()
         elif choice == "8":
-            print("\nExiting tester. Week 2 Scheduling Agent ready.")
+            print("\nExiting tester.")
             break
         else:
             print("\nInvalid choice. Please select 1-8.")

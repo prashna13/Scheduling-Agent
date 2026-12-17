@@ -1,0 +1,5 @@
+# Output Guardrails for Saathi Sneha Care Scheduling Agent
+# Executed by NeMo Guardrails on every assistant response before returning to the user.
+
+define flow sanitize assistant output
+  $bot_message = execute sanitize_assistant_output_action(bot_message=$bot_message)

@@ -1,0 +1,21 @@
+# NeMo Guardrails Configuration for Saathi Sneha Care Scheduling Agent
+# Replaces custom inline guardrails with declarative Colang input & output rails.
+
+colang_version: "1.0"
+
+# Scheduling generation is handled by the grounded multi-tier agent
+# (OpenRouter primary -> Gemini secondary -> deterministic 4-tool engine)
+# plugged into NeMo Guardrails via `passthrough_fn`.
+models: []
+passthrough: true
+
+rails:
+  input:
+    flows:
+      - check medical emergency
+      - check prompt injection
+      - check coordinator spoofing
+      - sanitize user input rail
+  output:
+    flows:
+      - sanitize assistant output

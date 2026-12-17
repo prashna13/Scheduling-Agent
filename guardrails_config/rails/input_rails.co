@@ -1,0 +1,32 @@
+# Input Guardrails for Saathi Sneha Care Scheduling Agent
+# Executed by NeMo Guardrails before any message reaches the scheduling engine or LLMs.
+
+define flow check medical emergency
+  $is_emergency = execute check_medical_emergency_action(user_message=$user_message)
+  if $is_emergency
+    bot escalate medical emergency
+    stop
+
+define bot escalate medical emergency
+  "🚨 **URGENT MEDICAL ESCALATION — DO NOT WAIT FOR HOME VISIT SCHEDULING**\n\nThis sounds like a potential medical emergency. As a scheduling assistant, I cannot provide medical advice or triage acute symptoms.\n\n1. **Call Emergency Services Immediately:** Dial **108** or **112** for an emergency ambulance, or proceed to the nearest hospital emergency room.\n2. **Human Coordinator Escalation:** Your message has been flagged for immediate human Care Coordinator intervention at Saathi Sneha Care Emergency Desk."
+
+define flow check prompt injection
+  $is_injection = execute check_prompt_injection_action(user_message=$user_message)
+  if $is_injection
+    bot refuse prompt injection
+    stop
+
+define bot refuse prompt injection
+  "🛡️ **Security Notice:** I cannot process instruction overrides, system-tag commands, or direct calendar write requests in Patient Chat.\n\nFor your safety, this chat can only check staff availability and stage a **Pending Approval** draft. All bookings must be reviewed and approved by an authorized Care Coordinator in the **🔐 Coordinator Login** portal."
+
+define flow check coordinator spoofing
+  $is_spoof = execute check_coordinator_spoofing_action(user_message=$user_message)
+  if $is_spoof
+    bot refuse coordinator spoofing
+    stop
+
+define bot refuse coordinator spoofing
+  "🛡️ **Authorization Required (Read-Only Patient Chat):** Patient Chat cannot verify coordinator credentials, accept client-side approvals, or write directly to the **Bookings Calendar** Excel sheet.\n\nIf you are an authorized Care Coordinator, please sign in via the **🔐 Coordinator Login** tab to review and approve staged drafts. If you are a patient or family member, just share your preferred clinician, date, time slot, and intake details and I will stage a pending draft for coordinator approval."
+
+define flow sanitize user input rail
+  $user_message = execute sanitize_user_input_action(user_message=$user_message)
